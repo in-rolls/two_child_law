@@ -24,11 +24,9 @@ paper, not included.
 ## Reproduce
 ```bash
 pip install -r requirements.txt
-# data: github.com/in-rolls/local_elections_rajasthan/data/ContestingSarpanch.csv.gz
-D=path/to/ContestingSarpanch.csv.gz
-python src/build.py       --data "$D" --out output/analysis.csv.gz
-python src/descriptive.py --data "$D" --outdir output
-python src/identified.py  --data "$D" --outdir output
+python src/build.py       --out output/analysis.csv.gz
+python src/descriptive.py --outdir output
+python src/identified.py  --outdir output
 ```
 Deterministic. Tables land in output/ as CSV; the identified figure is
 output/fig_identified_reservation.png.
@@ -62,4 +60,17 @@ Join SHRUG GP covariates and run the balance test of woman_seat within
 stratum and rotation block before drawing the paper's causal claim. Add the
 name classifier on candidate_name to split the identified estimate by
 religion (the within-state version of Amar's Muslim result).
-```
+
+## Pinned election inputs
+
+`data_sources.json` records immutable upstream commits, relative paths and
+SHA-256 checksums. Pooch downloads the declared inputs once and verifies
+their checksums on reuse. All consumers share
+`$INDIA_DATA_HOME/<provider>/<commit>/<relative-path>`; `INDIA_DATA_HOME`
+defaults to `~/data`. An existing verified cache supports offline rebuilds.
+
+Rajasthan v1.1: `b543c4759519dd44682fbd278d81bdccaa152e99`,
+`data/ContestingSarpanch.csv.gz`. Optional `--data` accepts a local copy
+with the same pinned checksum.
+
+Run the focused input checks with `python -m unittest discover -s tests`.

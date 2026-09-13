@@ -73,7 +73,7 @@ def run(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", required=True)
+    ap.add_argument("--data", help="optional checksum-verified source file")
     ap.add_argument("--outdir", default="output")
     a = ap.parse_args(argv)
     out = Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
