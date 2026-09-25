@@ -9,7 +9,7 @@ is not credible and is not made here.
 ## What is identified
 Horizontal women's reservation of a gram panchayat is rotated by lottery in
 Rajasthan and is treated as as-good-as-random by Chattopadhyay-Duflo (2004),
-Bhavnani (2009), and the quota_raj validation. The vertical caste
+Bhavnani (2009), and the quota_representation validation. The vertical caste
 reservation (SC/ST/OBC) is assigned by population share and is not random;
 it is conditioned out with caste-stratum fixed effects. Within stratum, the
 effect of women's reservation on the candidate pool is identified.

@@ -7,7 +7,7 @@ The two-child norm does not vary within Rajasthan, so its average effect is
 NOT identified here (that needs a within-state repeal; see notes/). What is
 exogenous is the horizontal women's reservation of a gram panchayat, which
 Rajasthan rotates by lottery and which Chattopadhyay-Duflo (2004), Bhavnani
-(2009), and the quota_raj validation treat as as-good-as-random. The
+(2009), and the quota_representation validation treat as as-good-as-random. The
 vertical caste reservation is population-determined and is conditioned out
 (caste-stratum fixed effects). District-clustered SEs; the rotation unit is
 within district/block, so block FE is offered as a tighter alternative.
