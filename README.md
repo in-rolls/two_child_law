@@ -1,79 +1,83 @@
-# quota_fertility
+# Family composition and gender quotas in Rajasthan's local elections
 
-Candidate selection under India's two-child electoral disqualification,
-using the in-rolls Rajasthan contesting-sarpanch universe (2020 general
-cycle), which records each candidate's children on each side of the
-27/28 Nov 1995 grace cutoff. Extends Amar (2025) on the one margin his
-household survey cannot reach: observed candidate fertility.
+[Paper](ms/main.pdf) · [Data](docs/data.md) · [Research design](docs/design.md)
 
-## Scope discipline
-This repo ships two things and refuses a third.
+## Question and motivation
 
-1. Description of the norm's footprint in the candidate universe (src/descriptive.py).
-   Novel because candidate fertility is observed; explicitly not causal.
-2. One identified estimate (src/identified.py): the effect of random
-   women's reservation, within caste stratum, on the pool's fertility-age
-   composition. See notes/identification.md.
+Who contests village elections when candidacy is subject to a family-size
+restriction? Rajasthan's candidate records distinguish children born before
+and after the statutory cutoff. They allow a description of recorded family
+composition and a comparison of candidate pools in seats reserved for women
+and seats without a women's reservation.
 
-Not shipped: any cross-state comparison, and any claim about the norm's
-average effect from Rajasthan alone. The norm does not vary within
-Rajasthan, so that effect is not identified here. The repeal-based design
-(Andhra Pradesh 2024, Telangana 2026) is noted as the next, prospective
-paper, not included.
+## Data and research design
+
+The analysis uses the January–March and September–October 2020 general-election
+phases, with candidate identities and election events reconciled upstream in
+`local_elections_rajasthan`. Reservation comes from the primary GP roster.
+Comparisons give each election equal weight within district–samiti–caste
+strata; uncertainty is clustered by district–samiti. Candidate-weighted,
+women-only, reservation-history, and source-agreement comparisons are reported
+separately. Census 2001 covariates provide balance diagnostics on the linked
+subset. Neither those diagnostics nor fixed effects establish random assignment.
+
+## Key findings
+
+The analysis covers **67,689 candidate records in 11,300 GP election events** from the two 2020 phases. 67,597 records meet the common plausibility screen.
+
+Only 0.40% of those records report more than two children after the cutoff. This is a recorded family-size pattern; it is not an estimate of the law’s effect or a count of legally ineligible candidates.
+
+Within district–samiti–caste strata, women-reserved elections have a 1.78-year lower mean candidate age (difference -1.78; 95% CI -2.12 to -1.45) and 0.07 more recorded post-cutoff children per candidate (95% CI 0.05 to 0.09), giving each election equal weight. The estimates describe conditional composition differences. They do not establish changes in individual fertility or political entry.
+
+![Quota and non-quota candidate composition](figs/quota_comparisons.png)
+
+Dots compare women-reserved with non-women-reserved elections. Intervals are
+95% cluster-robust t intervals. The women-only comparison concerns selected
+entrants, rather than holding the population of potential candidates fixed.
+See the paper for sample sizes, balance checks, and sensitivity results.
 
 ## Reproduce
-```bash
-pip install -r requirements.txt
-python src/build.py       --out output/analysis.csv.gz
-python src/descriptive.py --outdir output
-python src/identified.py  --outdir output
-```
-Deterministic. Tables land in output/ as CSV; the identified figure is
-output/fig_identified_reservation.png.
 
-## Headline numbers (N=67,703 candidates, 33 districts)
-Descriptive: 0.40% of candidates exceed the cap; the pool falls 99% from
-two to three post-cutoff children. Mean total fertility rises 1.07 (<=30)
-to 3.74 (60+) as older candidates lean on grandfathered pre-1995 births.
-Within the same data, unconstrained pre-1995 fertility is 58% at three-plus
-children; constrained post-1995 fertility is 0.3%.
-
-Identified: random women's reservation makes the pool 1.8 years younger
-(p<1e-16), cuts the grandfathered (>=50) share 1.9 points, and raises
-post-1995 (capped) children 0.085 (p<1e-9), robust to block fixed effects.
-Within women only, age -0.97 (p=0.005) and post +0.12 (p<1e-9). Reservation
-draws fertility-constrained young entrants where open seats lean on
-grandfathered elders, Amar's E1 channel under an exogenous win-probability
-shock.
-
-## Layout
-```
-src/build.py         load, clean, derive the analysis frame
-src/descriptive.py   D1 truncation, D2 age-grandfathering, D3 benchmark
-src/identified.py    women's reservation within caste stratum (causal)
-notes/identification.md   what is and is not identified; validation owed
-output/              tables and the figure
+```sh
+make restore
+make check
 ```
 
-## Next (in notes/identification.md)
-Join SHRUG GP covariates and run the balance test of woman_seat within
-stratum and rotation block before drawing the paper's causal claim. Add the
-name classifier on candidate_name to split the identified estimate by
-religion (the within-state version of Amar's Muslim result).
+Use Python 3.13 or newer, `uv`, XeLaTeX, `latexmk`, and `actionlint`.
+`make check` rebuilds the analysis and paper, runs Black/isort/flake8,
+validates the workflows, and executes the tests. `make ci-docker` runs the
+same checks in the standard Python image, installing the required TeX tools.
+`uv.lock` pins Python dependencies.
 
-## Pinned election inputs
+Inputs are pinned by commit and SHA-256 in `data_sources.json`. The resolver
+uses a verified sibling checkout if present; otherwise Pooch verifies or
+downloads the pinned artifact under `$INDIA_DATA_HOME`, defaulting to `~/data`.
+No API key is required. Public aggregate outputs contain no names, telephone
+numbers, or email addresses. Candidate and GP working files remain ignored.
 
-`data_sources.json` records immutable upstream commits, relative paths and
-SHA-256 checksums. Pooch downloads the declared inputs once and verifies
-their checksums on reuse. All consumers share
-`$INDIA_DATA_HOME/<provider>/<commit>/<relative-path>`; `INDIA_DATA_HOME`
-defaults to `~/data`. An existing verified cache supports offline rebuilds.
+## Files and pipeline
 
-Rajasthan v1.1: `b543c4759519dd44682fbd278d81bdccaa152e99`,
-`data/ContestingSarpanch.csv.gz`. Optional `--data` accepts a local copy
-with the same pinned checksum.
+| Path | Contents |
+|---|---|
+| `src/quota_fertility/data.py` | Source validation, candidate screens, election aggregation, and checked covariate joins |
+| `src/quota_fertility/analysis.py` | Descriptions, within-stratum estimates, balance, bootstrap, and influence checks |
+| `src/quota_fertility/exhibits.py` | Shared figure style, tables, manuscript macros, and README results |
+| `src/quota_fertility/pipeline.py` | Complete analysis runner |
+| `data/derived/` | Generated candidate and election files; ignored by Git |
+| `tabs/` | Full-precision estimates, coverage, source hashes, and generated LaTeX fragments |
+| `figs/` | Regenerable PDF and PNG figures |
+| `ms/` | LaTeX source, bibliography, and compiled paper |
+| `tests/` | Data contracts, estimator checks against statsmodels, and output consistency |
 
-Run the focused input checks with `python -m unittest discover -s tests`.
+All numerical manuscript results come from `tabs/macros.tex` or generated
+tables. This README is rebuilt from `docs/README.md.in`; its Adjacent section
+is preserved automatically. Edit the template for prose changes.
+
+The initial exploratory scripts predated the data audit. The current analysis
+corrects election-period leakage, distinguishes age from legal eligibility,
+and uses consistent election-level reservation. [Methods](docs/design.md)
+describe the screens, weighting, and interpretation limits.
+
 
 <!-- adjacent:start -->
 

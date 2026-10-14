@@ -1,0 +1,23 @@
+{
+  "rajasthan": {
+    "provider": "local_elections_rajasthan",
+    "ref": "b543c4759519dd44682fbd278d81bdccaa152e99",
+    "path": "data/ContestingSarpanch.csv.gz",
+    "sha256": "d0360d37c63c5f0984fd25e5695af9c7958797ff435da8d1a0aefae9d7dcc889",
+    "verified_sha256": "d0360d37c63c5f0984fd25e5695af9c7958797ff435da8d1a0aefae9d7dcc889"
+  },
+  "events": {
+    "provider": "local_elections_rajasthan",
+    "ref": "19efd8439e8406596042eef954259dde6cc13cbe",
+    "path": "data/fin/elections/candidates_2020_events.parquet",
+    "sha256": "1f538baaed94ca71064bf7983ede169bcf83b662996ec6947e158c10ec316abf",
+    "verified_sha256": "1f538baaed94ca71064bf7983ede169bcf83b662996ec6947e158c10ec316abf"
+  },
+  "covariates": {
+    "provider": "quota_representation",
+    "ref": "2eac07ea0c987cf430723f933a28559cac57bc06",
+    "path": "data/raj/shrug_gp_raj_15_20_block.parquet",
+    "sha256": "b09f126f4d714aaa79427388202c178948f1c4c0e66c8f0815a4d9c1dcbd4a67",
+    "verified_sha256": "b09f126f4d714aaa79427388202c178948f1c4c0e66c8f0815a4d9c1dcbd4a67"
+  }
+}

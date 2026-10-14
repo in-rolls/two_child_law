@@ -1,18 +1,13 @@
 """The pinned source must be verified even when it is already cached."""
 
 import hashlib
-import importlib.util
 import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location(
-    "sources", Path(__file__).resolve().parents[1] / "src/sources.py"
-)
-sources = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(sources)
+from quota_fertility import sources
 
 
 class SourceTests(unittest.TestCase):

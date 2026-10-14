@@ -1,0 +1,27 @@
+name: Research checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.3.0
+        with:
+          python-version: '3.13'
+          enable-cache: true
+      - name: Install manuscript tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra fonts-dejavu-core
+      - run: uv sync --locked
+      - run: make check-python
+      - name: Validate workflows
+        run: docker run --rm -v "$PWD:/work:ro" -w /work rhysd/actionlint:1.7.12

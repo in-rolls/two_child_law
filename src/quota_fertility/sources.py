@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pooch
 
-SOURCES = json.loads(
-    (Path(__file__).resolve().parents[1] / "data_sources.json").read_text()
-)
+from .config import ROOT
+
+SOURCES = json.loads((ROOT / "data_sources.json").read_text())
 
 
 def source_path(name, local=None):
@@ -21,6 +21,12 @@ def source_path(name, local=None):
         return path
     relative = Path(spec["path"])
     cache = Path(os.environ.get("INDIA_DATA_HOME", "~/data")).expanduser()
+    sibling = ROOT.parent / spec["provider"] / relative
+    if (
+        sibling.exists()
+        and hashlib.sha256(sibling.read_bytes()).hexdigest() == spec["sha256"]
+    ):
+        return sibling
     return Path(
         pooch.retrieve(
             url=(

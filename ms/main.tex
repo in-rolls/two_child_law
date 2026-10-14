@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\usepackage{placeins}
+\setstretch{1.15}
+\graphicspath{{../figs/}}
+\input{../tabs/macros.tex}
+\input{../tabs/style.tex}
+\title{Family Composition and Gender Quotas\\in Rajasthan's Local Elections}
+\author{Gaurav Sood}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Women-reserved village elections in Rajasthan have younger candidate
+pools and slightly more recorded children born after the statutory family-size
+cutoff. In \nCandidates{} candidate records from \nEvents{} elections in 2020,
+\pctPostThree\% of records passing a common plausibility screen report more
+than two post-cutoff children. Comparing elections within district--samiti--caste
+strata, and giving each election equal weight, the age difference is
+\AgeCoef{} years (95\% interval \AgeLo{} to \AgeHi{}) and the difference in
+post-cutoff children is \PostCoef{} (\PostLo{} to \PostHi{}).
+These are conditional differences in the composition of observed candidates.
+They do not identify the family-size law's effect on fertility or entry, and
+the child-count fields cannot establish statutory eligibility. Census balance,
+reservation-history comparisons, alternative weighting, and source-consistency
+checks describe the evidence supporting this narrower interpretation.
+\end{abstract}
+
+\section{Family size and the composition of political candidates}
+
+Women-reserved and non-women-reserved elections draw different candidate pools.
+The reserved elections have younger candidates on average, but their candidates
+report slightly more children born after the historical family-size cutoff.
+Table~\ref{tab:main} reports these differences for Rajasthan's 2020 sarpanch
+contests. The distinction between who appears in a candidate file and who would
+have entered without a rule is central to their interpretation.
+
+Restrictions on candidacy can connect family decisions to access to political
+office. A family-size restriction may discourage entry, induce changes in
+reported or actual family size, or select candidates whose existing families
+already satisfy the rule. Gender quotas can change the set of people whose
+candidacy is feasible. A comparison of observed candidates can reveal the
+resulting composition, but cannot distinguish these pathways without additional
+information about potential candidates and the timing of their decisions.
+
+Cross-state research studies whether family-size eligibility laws change the
+candidacy of particular social groups \citep{amar}. The evidence here addresses
+a different margin: recorded children and age among candidates in a state
+where the restriction applied throughout the observed election period.
+There is no contemporaneous untreated Rajasthan election in these data.
+Comparisons across the child-count cutoff, or across age cohorts, therefore
+cannot identify an effect of the law itself.
+
+\section{The historical rule and what the records measure}
+
+The historical Rajasthan provision concerned more than two children in total,
+with qualifications for births around commencement, previously large families,
+multiple births, and disability. The official legislative text reproduces these
+qualifications \citep{rajasthan}. The two fields in the candidate collection
+record children on either side of the November 1995 cutoff; they do not supply
+the complete birth, disability, or delivery histories required to apply every
+exception. We accordingly describe the recorded counts rather than classify
+candidates as legally eligible or ineligible.
+
+Age is also not an eligibility classification. Someone recorded as older may
+have children born after the cutoff, and age alone does not establish which
+exception applies. Likewise, older candidates' pre-cutoff child counts are not
+an untreated fertility distribution: those candidates are observed after
+selection into candidacy and differ from younger candidates in age, cohort,
+and exposure to childbearing. Figure~\ref{fig:age} describes those cohort
+patterns without interpreting them as a counterfactual.
+
+The setting is historical. The official 2026 amendment bill proposes deleting
+the relevant disqualification and reproduces its earlier wording
+\citep{rajasthan}. That bill is used here to document the historical text,
+not to date the commencement of a repeal or to estimate a post-repeal effect.
+
+\section{Data, election identities, and measurement}
+
+The source is the Rajasthan State Election Commission's candidate collection,
+deposited by \citet{data}. The deposit includes general and by-elections in
+several phases. The analysis uses the canonical candidate-event file in the
+upstream election repository, restricted to January--March and
+September--October 2020. Its reviewed identifiers distinguish source rows,
+elections, and geographic units. They do not identify the same individual
+across years. Immutable source commits and SHA-256 hashes accompany the code.
+
+Table~\ref{tab:sample} accounts for the collection and analytical sample.
+The older exploratory general-election filter also admitted
+\nGeneralNext{} records from January 2021. The canonical 2020 file removes an
+exact duplicate and retains \nCandidates{} candidate records in \nEvents{}
+election events. Composition summaries use \nComplete{} records with a unique
+candidate key, integer age between 21 and 100, and both integer child counts
+between zero and fifteen. These bounds are disclosed plausibility screens.
+Sensitivity analyses remove the upper child-count screen and a separate
+age/child-timing flag.
+
+\begin{table}[htbp]
+\centering\TableStyle
+\caption{Source collection and analytical coverage.}
+\label{tab:sample}
+\input{../tabs/sample.tex}
+\begin{minipage}{0.95\linewidth}\footnotesize
+\emph{Note}: Candidate records and GP election events are different units.
+The complete-record screen is common to age and all child-count outcomes.
+Census coverage refers to the historical geographic linkage, not the full state.
+\end{minipage}
+\end{table}
+
+Reservation is an election attribute. The analysis uses the primary GP
+reservation roster rather than allowing different candidates in the same
+contest to carry different treatment labels. The candidate reports and primary
+roster disagree in gender or caste category in \nConflicts{} events;
+\nPrimaryMissing{} events lack primary reservation. The source-agreement
+sensitivity excludes the former, while the latter cannot enter quota
+comparisons. Separate district and samiti names define local administrative
+units: samiti names alone can refer to different places in different districts.
+
+Measurement flags remain visible. There are \nUnderage{} candidate records
+with age below 21, \nInvalidChildren{} records outside the child-count screen,
+and \nBadKey{} records whose candidate keys are ambiguous. These flags can
+overlap. Another \nYoungPre{} records report a pre-cutoff child despite an age
+below 25. Their interpretation may involve age, child-count, or transcription
+errors; the records do not adjudicate which field is wrong. The analysis
+reports their influence rather than silently repairing them.
+
+Election means use available complete records. Elections without complete
+female records have unavailable women-only means, while their female candidate
+counts retain true zeros. Candidate counts and completeness statistics use the
+full canonical records, including flagged records. Binary female shares use
+recorded F and M values; other sex codes are not converted to male.
+
+\section{Recorded family composition}
+
+Figure~\ref{fig:children} reports the two child-count distributions for the same
+complete-record sample. The after-cutoff distribution has little mass above
+two children: \pctPostThree\% of records report more than two. That statistic
+is a feature of the reports. It cannot separate compliance, exceptions,
+underreporting, selection, and recording error.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.94\linewidth]{children_distribution.pdf}
+\caption{Recorded child counts before and after the cutoff. Bars show the
+percentage of the \nComplete{} complete candidate records in each category;
+6+ includes the full upper tail. Both panels use the same denominator and
+scale. These are collection summaries, with no sampling intervals.}
+\label{fig:children}
+\end{figure}
+
+A different numerical description, more than two children in total together
+with a positive after-cutoff count, applies to \pctMixedLarge\% of complete
+records. The difference between this statistic and \pctPostThree\% illustrates
+why a count of after-cutoff children cannot stand in for total family size.
+Neither description implements the law's exceptions, so neither is a verified
+violation rate.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.88\linewidth]{age_profile.pdf}
+\caption{Recorded child counts across age groups. Points are candidate-level
+means in the same complete-record sample; lines connect ordered age groups.
+The before- and after-cutoff fields concern different periods of family
+formation. Their age profiles do not estimate the restriction's effect.}
+\label{fig:age}
+\end{figure}
+
+The older groups report more children before the cutoff, while the younger
+and middle-aged groups report more after it. This pattern combines cohort
+replacement, the timing of childbearing, and selection into the recorded pool.
+It cannot show that a particular cohort entered because of a grandfather
+exception. The full distributions and age-group denominators are supplied as
+machine-readable tables.
+
+\FloatBarrier
+\section{Quota comparisons}
+
+The primary comparison is an equal-election regression of mean candidate age
+or child count on women's reservation, with district--samiti--caste-stratum
+intercepts. Within-stratum differences contribute only where both quota and
+non-quota elections are observed. The common main sample contains \nMain{}
+elections in \nStrata{} comparison strata and \nClusters{} district--samiti
+clusters. This coefficient is a within-stratum OLS association, with implicit
+weight proportional to stratum size times reservation variance; it is not an
+unweighted average of stratum-specific treatment effects.
+
+\begin{table}[htbp]
+\centering\TableStyle
+\caption{Candidate composition in women-reserved and non-women-reserved elections.}
+\label{tab:main}
+\adjustbox{max width=\linewidth}{\input{../tabs/main_estimates.tex}}
+\begin{minipage}{\linewidth}\footnotesize
+\emph{Note}: Each election receives equal regression weight. Raw means refer
+to the supported comparison sample; differences condition on
+ district--samiti--caste strata. Brackets are 95\% CR1 cluster-robust t intervals,
+clustered by district--samiti. Counts of children refer to recorded children per
+complete candidate record. Quota means women-reserved, including caste quotas.
+\end{minipage}
+\end{table}
+
+Reserved elections have a \AgeCoef{}-year age difference, with a 95\% interval
+from \AgeLo{} to \AgeHi{}. The difference in post-cutoff children is
+\PostCoef{} (\PostLo{} to \PostHi{}), and the difference in total recorded
+children is \TotalCoef{} (\TotalLo{} to \TotalHi{}).
+Pre-cutoff counts differ by \PreCoef{} (\PreLo{} to \PreHi{}), a smaller and
+more inference-sensitive comparison. These contrasts describe recorded family
+composition, not changes in any candidate's fertility.
+
+\begin{table}[htbp]
+\centering\TableStyle
+\caption{Candidate counts, composition, and analytical coverage.}
+\label{tab:entry}
+\input{../tabs/entry.tex}
+\begin{minipage}{0.97\linewidth}\footnotesize
+\emph{Note}: The specification and intervals follow Table~\ref{tab:main}.
+Shares are reported in percentage points (pp). Female counts include zero;
+women-only age and child-count means do not exist when no complete female record
+is observed. Candidate counts describe recorded entrants, not the pool of
+potential candidates.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:entry} shows why candidate and election weighting need not agree.
+Reserved elections have fewer candidate records and a much larger female share.
+Giving every candidate equal weight consequently gives greater weight to a
+quota-dependent feature of the election. Election weighting fixes this
+weighting choice, but does not make observed entrants a fixed population.
+The table also reports differences in completeness and Census linkage so that
+sample availability is not mistaken for a zero outcome.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{quota_comparisons.pdf}
+\caption{Quota comparisons under alternative populations and specifications.
+Dots compare reserved with non-reserved elections; bars are 95\% district--samiti
+cluster-robust t intervals. All models condition on district--samiti--caste
+strata; the history specification also conditions on observed 2015 reservation.
+Candidate weights and women-only samples define different estimands.}
+\label{fig:comparisons}
+\end{figure}
+
+Figure~\ref{fig:comparisons} compares the main result with candidate weighting,
+women candidates, reservation-source agreement, and historical reservation
+strata. The age difference among women is less precisely estimated than the
+full-pool age difference; its interval includes zero. Women in open elections
+are selected entrants, so that contrast does not isolate a quota mechanism or
+hold constant the population who might run. Source agreement preserves the
+main directional comparisons. Conditioning on history also preserves those
+directions on a smaller linked sample, without establishing the assignment
+mechanism.
+
+\FloatBarrier
+\section{Balance, uncertainty, and scope}
+
+Census 2001 covariates are available for \nCovariates{} election events through
+the historical panel and its geographic bridge \citep{shrug}. The join uses the
+contemporary GP key and preserves unlinked elections. Table~\ref{tab:balance}
+compares log population, SC/ST population shares, and literacy among persons
+aged seven or older within the supported linked strata. None of the reported
+intervals excludes zero. This is evidence about these measured covariates in
+this subset, not a proof of random allocation throughout Rajasthan. Earlier
+gender-quota work motivates attention to assignment details, which must be
+established for the actual election process rather than imported from a
+different setting.
+
+\begin{table}[htbp]
+\centering\TableStyle
+\caption{Predetermined Census covariates in the linked subset.}
+\label{tab:balance}
+\input{../tabs/balance.tex}
+\begin{minipage}{0.96\linewidth}\footnotesize
+\emph{Note}: Differences are reserved minus non-reserved, conditional on
+ district--samiti--caste strata. Intervals follow Table~\ref{tab:main}.
+SC/ST shares use total population; literacy uses population aged seven or
+older. Historical linkage and later geographic crosswalks make this a selected
+subset of the observed 2020 elections.
+\end{minipage}
+\end{table}
+
+Main inference allows dependence within district--samiti units and applies a
+finite-sample covariance correction and cluster-based t reference. These are
+geographic dependence assumptions, not a claim to have recovered the lottery.
+District-clustered intervals and a null-imposed wild cluster-t test examine
+coarser dependence. The bootstrap uses \nWild{} draws and the fixed seed
+\bootstrapSeed{}. Holm adjustment addresses the family of four main outcomes.
+Table~\ref{tab:inference} shows that the pre-cutoff comparison is sensitive to
+the inference convention; it is not a firm mechanism result.
+
+\begin{table}[htbp]
+\centering\TableStyle
+\caption{Inference for the four primary comparisons.}
+\label{tab:inference}
+\input{../tabs/inference.tex}
+\begin{minipage}{0.96\linewidth}\footnotesize
+\emph{Note}: The first column uses CR1 and a cluster t reference; the second
+adjusts that family by Holm's method. District wild p-values use null-imposed
+Rademacher signs and the finite-draw exceedance correction. These uncertainty
+calculations do not resolve nonrandom allocation or selection into candidacy.
+\end{minipage}
+\end{table}
+
+The complete sensitivity tables appear below, and leave-one-district-out
+coefficients are supplied with the replication materials. The child-count
+screen, improbable timing flags, and small candidate denominators are
+measurement choices whose influence can be inspected. The choice between
+candidate and election weighting, or between all candidates and women only,
+changes the target population. Those differences cannot be treated as repeated
+estimates of a single causal quantity.
+
+The principal empirical result is a compositional contrast: women-reserved
+elections contain younger candidate pools with slightly more recorded
+post-cutoff children. A causal account would require the actual reservation
+assignment process, its rotation restrictions, and evidence about who would
+have entered under the alternative rule. A fertility response to the
+family-size restriction would additionally require variation in that
+restriction and a suitable comparison population. The present records provide
+neither counterfactual.
+
+\FloatBarrier
+\bibliographystyle{apalike}
+\bibliography{references}
+\clearpage
+\appendix
+\section{Specification and sample sensitivity}
+Each row below reports its own sample and number of clusters. All comparisons
+use within-stratum OLS and 95\% cluster-robust t intervals. Candidate-weighted
+rows count candidate records; other rows count elections. Main clusters are
+district--samiti; the explicitly named district row uses districts.
+
+\begin{table}[htbp]\centering\TableStyle
+\caption{Candidate age: sensitivity comparisons.}\label{tab:sens-age}
+\input{../tabs/sensitivity_age.tex}\end{table}
+\begin{table}[htbp]\centering\TableStyle
+\caption{Pre-cutoff child counts: sensitivity comparisons.}\label{tab:sens-pre}
+\input{../tabs/sensitivity_pre.tex}\end{table}
+\begin{table}[htbp]\centering\TableStyle
+\caption{Post-cutoff child counts: sensitivity comparisons.}\label{tab:sens-post}
+\input{../tabs/sensitivity_post.tex}\end{table}
+\begin{table}[htbp]\centering\TableStyle
+\caption{Total recorded children: sensitivity comparisons.}\label{tab:sens-total}
+\input{../tabs/sensitivity_total.tex}\end{table}
+\end{document}

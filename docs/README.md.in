@@ -1,0 +1,75 @@
+# Family composition and gender quotas in Rajasthan's local elections
+
+[Paper](ms/main.pdf) · [Data](docs/data.md) · [Research design](docs/design.md)
+
+## Question and motivation
+
+Who contests village elections when candidacy is subject to a family-size
+restriction? Rajasthan's candidate records distinguish children born before
+and after the statutory cutoff. They allow a description of recorded family
+composition and a comparison of candidate pools in seats reserved for women
+and seats without a women's reservation.
+
+## Data and research design
+
+The analysis uses the January–March and September–October 2020 general-election
+phases, with candidate identities and election events reconciled upstream in
+`local_elections_rajasthan`. Reservation comes from the primary GP roster.
+Comparisons give each election equal weight within district–samiti–caste
+strata; uncertainty is clustered by district–samiti. Candidate-weighted,
+women-only, reservation-history, and source-agreement comparisons are reported
+separately. Census 2001 covariates provide balance diagnostics on the linked
+subset. Neither those diagnostics nor fixed effects establish random assignment.
+
+## Key findings
+
+{{ results }}
+
+![Quota and non-quota candidate composition](figs/quota_comparisons.png)
+
+Dots compare women-reserved with non-women-reserved elections. Intervals are
+95% cluster-robust t intervals. The women-only comparison concerns selected
+entrants, rather than holding the population of potential candidates fixed.
+See the paper for sample sizes, balance checks, and sensitivity results.
+
+## Reproduce
+
+```sh
+make restore
+make check
+```
+
+Use Python 3.13 or newer, `uv`, XeLaTeX, `latexmk`, and `actionlint`.
+`make check` rebuilds the analysis and paper, runs Black/isort/flake8,
+validates the workflows, and executes the tests. `make ci-docker` runs the
+same checks in the standard Python image, installing the required TeX tools.
+`uv.lock` pins Python dependencies.
+
+Inputs are pinned by commit and SHA-256 in `data_sources.json`. The resolver
+uses a verified sibling checkout if present; otherwise Pooch verifies or
+downloads the pinned artifact under `$INDIA_DATA_HOME`, defaulting to `~/data`.
+No API key is required. Public aggregate outputs contain no names, telephone
+numbers, or email addresses. Candidate and GP working files remain ignored.
+
+## Files and pipeline
+
+| Path | Contents |
+|---|---|
+| `src/quota_fertility/data.py` | Source validation, candidate screens, election aggregation, and checked covariate joins |
+| `src/quota_fertility/analysis.py` | Descriptions, within-stratum estimates, balance, bootstrap, and influence checks |
+| `src/quota_fertility/exhibits.py` | Shared figure style, tables, manuscript macros, and README results |
+| `src/quota_fertility/pipeline.py` | Complete analysis runner |
+| `data/derived/` | Generated candidate and election files; ignored by Git |
+| `tabs/` | Full-precision estimates, coverage, source hashes, and generated LaTeX fragments |
+| `figs/` | Regenerable PDF and PNG figures |
+| `ms/` | LaTeX source, bibliography, and compiled paper |
+| `tests/` | Data contracts, estimator checks against statsmodels, and output consistency |
+
+All numerical manuscript results come from `tabs/macros.tex` or generated
+tables. This README is rebuilt from `docs/README.md.in`; its Adjacent section
+is preserved automatically. Edit the template for prose changes.
+
+The initial exploratory scripts predated the data audit. The current analysis
+corrects election-period leakage, distinguishes age from legal eligibility,
+and uses consistent election-level reservation. [Methods](docs/design.md)
+describe the screens, weighting, and interpretation limits.
