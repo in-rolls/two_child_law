@@ -78,7 +78,6 @@ corrects election-period leakage, distinguishes age from legal eligibility,
 and uses consistent election-level reservation. [Methods](docs/design.md)
 describe the screens, weighting, and interpretation limits.
 
-
 <!-- adjacent:start -->
 
 ## 🔗 Adjacent Repositories
