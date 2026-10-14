@@ -34,7 +34,7 @@ check: check-python
 	actionlint
 
 ci-docker:
-	docker run --rm -v "$(CURDIR):/work" -w /work -e UV_PROJECT_ENVIRONMENT=/tmp/venv -e PIP_ROOT_USER_ACTION=ignore python:$(PYTHON_VERSION)-slim sh -c 'apt-get update && apt-get install -y --no-install-recommends make git latexmk texlive-xetex texlive-latex-extra fonts-dejavu-core && pip install uv && uv sync --locked && make check-python'
+	docker run --rm -v "$(CURDIR):/work" -w /work -e UV_PROJECT_ENVIRONMENT=/tmp/venv -e PIP_ROOT_USER_ACTION=ignore python:$(PYTHON_VERSION)-slim sh -c 'apt-get update && apt-get install -y --no-install-recommends make git latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu-core && pip install uv && uv sync --locked && make check-python'
 	docker run --rm -v "$(CURDIR):/work:ro" -w /work $(ACTIONLINT_IMAGE)
 
 clean:

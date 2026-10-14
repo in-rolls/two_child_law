@@ -20,7 +20,7 @@ jobs:
       - name: Install manuscript tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu-core
       - run: uv sync --locked
       - run: make check-python
       - name: Validate workflows
