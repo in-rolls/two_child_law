@@ -74,3 +74,7 @@ Rajasthan v1.1: `b543c4759519dd44682fbd278d81bdccaa152e99`,
 with the same pinned checksum.
 
 Run the focused input checks with `python -m unittest discover -s tests`.
+
+<!-- adjacent:start -->
+
+<!-- adjacent:end -->
