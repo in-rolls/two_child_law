@@ -2,13 +2,16 @@ PYTHON ?= uv run python
 PYTHON_VERSION ?= 3.13
 ACTIONLINT_IMAGE ?= rhysd/actionlint:1.7.12
 
-.PHONY: restore analysis manuscript paper format lint test check check-python ci-docker clean
+.PHONY: restore analysis fertility-selection manuscript paper format lint test check check-python ci-docker clean
 
 restore:
 	uv sync --locked
 
 analysis:
 	$(PYTHON) -m quota_fertility.pipeline
+
+fertility-selection:
+	$(PYTHON) -m quota_fertility.selection
 
 manuscript:
 	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex

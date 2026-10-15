@@ -1,16 +1,26 @@
-# Family composition and gender quotas in Rajasthan's local elections
+# Fertility restrictions and political entry
 
-[Paper](ms/main.pdf) · [Data](docs/data.md) · [Research design](docs/design.md)
+[Fertility-rule pilot](docs/fertility-selection.md) · [Selection design](docs/fertility-selection-plan.md) · [Earlier Rajasthan paper](ms/main.pdf)
 
 ## Question and motivation
 
-Who contests village elections when candidacy is subject to a family-size
-restriction? Rajasthan's candidate records distinguish children born before
-and after the statutory cutoff. They allow a description of recorded family
-composition and a comparison of candidate pools in seats reserved for women
-and seats without a women's reservation.
+Does the two-child candidacy restriction change which women run, especially
+entry by women outside SC/ST/OBC? The treatment of interest is the fertility
+rule and its removal.
 
-## Data and research design
+The [SEPRI pilot](docs/fertility-selection.md) constructs paired village-head
+candidate histories around historical repeals. It finds too few comparable
+elections to establish an effect: apparent declines coincide with women's
+reservation changes or contradictory candidate/reservation records. The report
+documents those checks and the REDS 2006 candidate files needed to extend the
+analysis. Run it with `make fertility-selection`, using local SEPRI inputs
+under `../reds/data` or `SEPRI_DATA_DIR`.
+
+The earlier Rajasthan analysis below describes candidate family composition
+and compares women's reservation statuses while the fertility rule was in force.
+**It does not estimate the effect of introducing or removing that rule.**
+
+## Earlier Rajasthan analysis: data and design
 
 The analysis uses the January–March and September–October 2020 general-election
 phases, with candidate identities and election events reconciled upstream in
@@ -21,7 +31,7 @@ women-only, reservation-history, and source-agreement comparisons are reported
 separately. Census 2001 covariates provide balance diagnostics on the linked
 subset. Neither those diagnostics nor fixed effects establish random assignment.
 
-## Key findings
+## Earlier Rajasthan descriptive findings
 
 {{ results }}
 
@@ -55,6 +65,8 @@ numbers, or email addresses. Candidate and GP working files remain ignored.
 
 | Path | Contents |
 |---|---|
+| `src/quota_fertility/selection.py` | Paired SEPRI candidate histories, composition outcomes, and reservation consistency checks |
+| `docs/fertility-selection.md` | Fertility-rule pilot, legal timing, limitations, and next data requirements |
 | `src/quota_fertility/data.py` | Source validation, candidate screens, election aggregation, and checked covariate joins |
 | `src/quota_fertility/analysis.py` | Descriptions, within-stratum estimates, balance, bootstrap, and influence checks |
 | `src/quota_fertility/exhibits.py` | Shared figure style, tables, manuscript macros, and README results |

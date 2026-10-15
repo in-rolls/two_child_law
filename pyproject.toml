@@ -1,7 +1,7 @@
 [project]
 name = "quota-fertility"
 version = "0.1.0"
-description = "Reproducible analysis of candidate family composition and gender quotas in Rajasthan"
+description = "Fertility restrictions, women's political entry, and candidate composition in India"
 requires-python = ">=3.13"
 authors = [{name = "Gaurav Sood"}]
 readme = "README.md"
