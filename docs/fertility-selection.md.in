@@ -1,15 +1,32 @@
 # Does the two-child rule change which women run?
 
 The available pilot does **not establish whether fertility restrictions increase
-entry by women outside SC/ST/OBC**. We found candidate histories around several
-repeals, but the apparent declines in OC women's entry coincide with changes in
-women's reservation or contradictory source records. Comparable samples are tiny.
+entry by women outside SC/ST/OBC**. The relevant comparison is entry composition
+within caste-open seats, separately for GEN→GEN and GEN-W→GEN-W, around a fertility
+reform. The small SEPRI sample does not support that comparison. The unfiltered
+counts below are exclusion diagnostics, not substantive findings about repeal.
 
 The treatment of interest is the two-child eligibility rule. The earlier
 [Rajasthan paper](../ms/main.pdf) compares women's reservation statuses within a
 period when the fertility restriction was in force; it does not answer this question.
 
-## What the available candidate histories show
+## Main design and larger candidate sources
+
+If fertility restrictions disproportionately exclude SC/ST/OBC women, General/OC
+women's share could rise without an increase in their own number. Measure both
+groups' numbers and presence alongside the share among women. Restrict to
+caste-open seats, keep women's-reservation status fixed, and compare changes
+around the fertility reform with comparable jurisdictions without that change.
+The rule can affect caste-reserved seats too; those seats are not untreated controls.
+
+Rajasthan and UP have large candidate files with sex and candidate category
+separate from seat reservation. The [candidate-data audit](candidate-data-audit.md)
+documents their fields, years, and GEN/GEN-W coverage. They are usable inputs;
+the missing piece for this design is a verified policy transition with comparable
+candidate rosters on both sides. REDS is one possible extension, not a prerequisite
+for using the administrative data.
+
+## Excluded comparisons: SEPRI audit only
 
 The two SEPRI collections cover different states. Their village-head candidate
 histories include sex and caste for current and previous elections. OC means

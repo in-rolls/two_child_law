@@ -7,6 +7,20 @@ by women outside SC/ST/OBC? The exposure is the fertility restriction, including
 its removal. Women's reservation is a separate institution and potential
 confounder. The Rajasthan quota estimates do not estimate this effect.
 
+The user's clarified mechanism is compositional selection: if SC/ST/OBC women
+are more often excluded by the fertility rule, recorded General-category women
+may constitute a larger share of female entrants in GEN and GEN-W seats. This
+is a hypothesis about differential exclusion, not an established fertility
+difference in the population. Candidate records condition on having entered.
+
+The main sample must be caste-open in both elections. Analyze GEN→GEN and
+GEN-W→GEN-W separately, holding other eligibility requirements fixed and
+checking concurrent reforms. Reservation-changing seats are excluded from the
+main comparison; they are not evidence of the fertility effect. Compare changes
+in reform jurisdictions with comparable jurisdictions without a fertility-rule
+change. Caste-reserved seats are not untreated controls: the rule can affect
+entry there too. Broader effects across all seat types are separate estimands.
+
 This is an exploratory extension requested on 14 October 2026. Before the
 contrasts below were calculated, the Rajasthan results, SEPRI variable labels,
 pooled category counts, election-year distributions, and data-quality problems
@@ -14,11 +28,14 @@ had been inspected. This is not a preregistration.
 
 ## Outcomes and units
 
-Use SEPRI's current and previous village-head candidate rosters. The primary
-outcome is whether at least one woman recorded as OC (other caste, category 4)
-contests a GP election. OC is distinct from SC=1, ST=2, and OBC=3; it is not a
-religion classification. Secondary outcomes are OC women's number, their share
-of female contestants, any SC/ST/OBC woman, and all women's number/presence.
+The initial SEPRI pilot used any OC woman as its primary outcome. Under the
+clarified question, report the General/OC share among women alongside the
+numbers and presence of General/OC and SC/ST/OBC women, separately for GEN and
+GEN-W. The numbers distinguish exclusion of one group from additional entry by
+another. OC is distinct from SC=1, ST=2, and OBC=3 in SEPRI; it is not a religion
+classification. Keep this retrospective design revision explicit. The larger
+[candidate-data audit](candidate-data-audit.md) identifies Rajasthan and UP
+records for this design; SEPRI is not the only available source.
 Each GP receives equal weight. A woman's individual probability of running
 requires a denominator of potential female candidates that this roster lacks.
 
@@ -49,8 +66,10 @@ statutes. Retrospective legal relief does not retrospectively change candidate
 entry. Show state-by-state paired changes, election years, and sample sizes.
 Compare repeal-state changes with continuously restricted Rajasthan only as a
 descriptive benchmark; do not label that subtraction a causal estimate.
-Also report the subsets with caste-open seats in both terms and with unchanged
-women's reservation, without selecting the subset by its result.
+The original pilot reported progressively restricted subsets. Following the
+user's clarification, caste-open seats with unchanged women's reservation define
+the main design, not an optional robustness check. The unfiltered pilot counts
+remain only as a diagnostic of why those observations are excluded.
 
 Madhya Pradesh and Chhattisgarh changed women's reservation around repeal;
 Chhattisgarh bundled these changes in the same amendment. Seat-level controls

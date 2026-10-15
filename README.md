@@ -8,13 +8,17 @@ Does the two-child candidacy restriction change which women run, especially
 entry by women outside SC/ST/OBC? The treatment of interest is the fertility
 rule and its removal.
 
-The [SEPRI pilot](docs/fertility-selection.md) constructs paired village-head
-candidate histories around historical repeals. It finds too few comparable
-elections to establish an effect: apparent declines coincide with women's
-reservation changes or contradictory candidate/reservation records. The report
-documents those checks and the REDS 2006 candidate files needed to extend the
-analysis. Run it with `make fertility-selection`, using local SEPRI inputs
-under `../reds/data` or `SEPRI_DATA_DIR`.
+The main design compares women's caste composition within caste-open seats,
+separately for GEN→GEN and GEN-W→GEN-W, around a fertility-rule change. It measures
+group counts as well as shares: differential exclusion could raise General
+women's share without increasing their number.
+
+The [candidate-data audit](docs/candidate-data-audit.md) verifies large Rajasthan
+and UP files with candidate sex and category. Comparable candidate histories
+spanning a policy transition remain necessary. The [SEPRI pilot](docs/fertility-selection.md)
+has too little support for this design; its unfiltered counts are exclusion
+diagnostics, not findings about repeal. Run the pilot with `make fertility-selection`,
+using local SEPRI inputs under `../reds/data` or `SEPRI_DATA_DIR`.
 
 The earlier Rajasthan analysis below describes candidate family composition
 and compares women's reservation statuses while the fertility rule was in force.
