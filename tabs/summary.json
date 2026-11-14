@@ -7,7 +7,7 @@
   "events": 11300,
   "known_reservation_events": 11273,
   "missing_reservation_events": 27,
-  "covariate_events": 4706,
+  "covariate_events": 5292,
   "conflict_events": 368,
   "ambiguous_key": 2,
   "under_21": 83,

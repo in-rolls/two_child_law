@@ -21,7 +21,7 @@ def test_pinned_source_counts_and_election_conservation():
     assert c.complete.sum() == 67597
     assert summary["non_2020_general"] == 88
     assert c.woman_seat.isna().sum() == 153
-    assert e.population.notna().sum() == 4706
+    assert e.population.notna().sum() == 5292
     assert not any(
         "name" in field or "mobile" in field or "email" in field for field in c.columns
     )

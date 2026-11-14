@@ -23,15 +23,15 @@ def prepare_candidates(raw):
     d = raw[["source_id", "event_key", "match_key", "election_duration"]].copy()
     d["district"] = raw.district_std
     d["block"] = raw.district_std + "|" + raw.samiti_std
-    d["woman_seat"] = raw.primary_female_reserved
-    d["caste_seat"] = raw.primary_caste_category
-    d["female"] = raw.gender.map({"F": 1.0, "M": 0.0})
-    d["gender_other"] = raw.gender.eq("O")
+    d["woman_seat"] = raw.primary_reserved_woman.astype("float64")
+    d["caste_seat"] = raw.primary_reserved_caste
+    d["female"] = raw.candidate_woman_raw.map({"F": 1.0, "M": 0.0})
+    d["gender_other"] = raw.candidate_woman_raw.eq("O")
     d["unique_key"] = raw.candidate_key_unique & raw.gp_event_unique
     for name, column in [
-        ("age", "age"),
-        ("pre", "children_before27111995"),
-        ("post", "children_on_or_after28111995"),
+        ("age", "candidate_age"),
+        ("pre", "candidate_children_before_1995_11_27"),
+        ("post", "candidate_children_from_1995_11_28"),
     ]:
         d[name] = pd.to_numeric(raw[column], errors="coerce")
     d["valid_age"] = valid_integer(d.age, 21, 100)
@@ -43,7 +43,7 @@ def prepare_candidates(raw):
         ((d.total > 2) & (d.post > 0)).where(d.total.notna()).astype(float)
     )
     d["young_pre_birth"] = d.age.lt(25) & d.pre.gt(0)
-    seat = raw.category_of_gram_panchayat.astype("string")
+    seat = raw.reserved_raw.astype("string")
     d["reported_woman_seat"] = seat.str.contains(r"\(Woman\)").astype(float)
     d["reported_caste"] = seat.str.replace(r"\s*\(Woman\)", "", regex=True).replace(
         {"General": "GEN"}

@@ -15,15 +15,15 @@ def records():
             "election_type": ["General Election"] * 4,
             "district_std": ["D1", "D1", "D2", "D2"],
             "samiti_std": ["Same"] * 4,
-            "primary_female_reserved": [0, 0, 1, np.nan],
-            "primary_caste_category": ["GEN", "GEN", "GEN", None],
-            "gender": ["M", "M", "F", "O"],
+            "primary_reserved_woman": [0, 0, 1, np.nan],
+            "primary_reserved_caste": ["GEN", "GEN", "GEN", None],
+            "candidate_woman_raw": ["M", "M", "F", "O"],
             "candidate_key_unique": [True] * 4,
             "gp_event_unique": [True] * 4,
-            "age": [30, 50, 35, 20],
-            "children_before27111995": [0, 3, 0, 1],
-            "children_on_or_after28111995": [2, 0, 1, np.nan],
-            "category_of_gram_panchayat": [
+            "candidate_age": [30, 50, 35, 20],
+            "candidate_children_before_1995_11_27": [0, 3, 0, 1],
+            "candidate_children_from_1995_11_28": [2, 0, 1, np.nan],
+            "reserved_raw": [
                 "General",
                 "General",
                 "General (Woman)",
@@ -92,9 +92,9 @@ def test_covariate_join_uses_current_key_and_preserves_unlinked_events():
 
 def test_integer_screens_and_ambiguous_keys_are_explicit():
     raw = records()
-    raw["age"] = raw.age.astype(float)
-    raw.loc[0, "age"] = 30.5
-    raw.loc[1, "children_on_or_after28111995"] = -1
+    raw["candidate_age"] = raw.candidate_age.astype(float)
+    raw.loc[0, "candidate_age"] = 30.5
+    raw.loc[1, "candidate_children_from_1995_11_28"] = -1
     raw.loc[2, "candidate_key_unique"] = False
     d = prepare_candidates(raw)
     assert not d.complete.any()
@@ -103,7 +103,7 @@ def test_integer_screens_and_ambiguous_keys_are_explicit():
 
 def test_untrimmed_counts_preserve_integer_and_nonnegative_restrictions():
     raw = records()
-    raw["children_before27111995"] = [16.0, 0.5, -1.0, 0.0]
+    raw["candidate_children_before_1995_11_27"] = [16.0, 0.5, -1.0, 0.0]
     d = prepare_candidates(raw)
     screened = aggregate_events(d).set_index("event_key")
     untrimmed = aggregate_events(d, complete_only=False).set_index("event_key")
