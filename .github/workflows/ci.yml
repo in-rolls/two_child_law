@@ -1,4 +1,4 @@
-name: Research checks
+name: Manuscript checks
 
 on:
   push:
@@ -9,19 +9,22 @@ permissions:
   contents: read
 
 jobs:
-  reproduce:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: actions/checkout@v7
+      - uses: r-lib/actions/setup-r@v2
         with:
-          python-version: '3.13'
-          enable-cache: true
-      - name: Install manuscript tools
+          use-public-rspm: true
+      - name: Install TeX and font dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu-core
-      - run: uv sync --locked
-      - run: make check-python
-      - name: Validate workflows
-        run: docker run --rm -v "$PWD:/work:ro" -w /work rhysd/actionlint:1.7.12
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-texgyre
+      - name: Install R test dependencies
+        run: |
+          Rscript --vanilla -e 'install.packages(c("stringr", "testthat"))'
+      - name: Run artifact checks and compile manuscript
+        run: |
+          Rscript --vanilla -e "testthat::test_file('tests/testthat/test-outputs.R', stop_on_failure = TRUE)"
+          cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex

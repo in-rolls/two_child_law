@@ -1,109 +1,30 @@
-# Fertility restrictions and political entry
+# Two-Child Candidacy Laws and Local Representation in India
 
-[Fertility-rule pilot](docs/fertility-selection.md) · [Selection design](docs/fertility-selection-plan.md) · [Earlier Rajasthan paper](ms/main.pdf)
+How do state two-child candidacy disqualifications reshape who runs for and wins Gram Panchayat (GP) office in India, and what happens when states repeal them?
 
-## Question and motivation
+This repository produces a concise research note ([ms/main.pdf](ms/main.pdf)) combining administrative candidate and winner rosters across Rajasthan, Uttar Pradesh, Bihar, Telangana, and Tamil Nadu from the sibling [in-rolls/local_elections](https://github.com/in-rolls/local_elections) repositories.
 
-Does the two-child candidacy restriction change which women run, especially
-entry by women outside SC/ST/OBC? The treatment of interest is the fertility
-rule and its removal.
+## Main Findings
 
-The main design compares women's caste composition within caste-open seats,
-separately for GEN→GEN and GEN-W→GEN-W, around a fertility-rule change. It measures
-group counts as well as shares: differential exclusion could raise General
-women's share without increasing their number.
+1. **The missing middle (ages 41--50):** Rajasthan's November 27, 1995 two-child cutoff enforces >99.4% compliance on post-1995 births while grandfathering older cohorts. Compared with Uttar Pradesh (2021) and rural Bihar (2021), the share of GP-head candidates aged 41--50 is cut in half for both women (12.8% vs. 24.5% and 27.9%) and men (16.6% vs. 27.5% and 32.0%), with nearly identical gaps among elected Sarpanches. Mean age hides this distortion because candidates shift into both the 21--30 and 61+ tails.
+2. **Entry rebound after the 2025--2026 repeals:** Following Rajasthan's March 9, 2026 repeal (October--November 2026 GP polls) and Telangana's November 3, 2025 repeal ordinance (December 2025 GP polls), candidate entry increases and unopposed races fall disproportionately in higher-fertility reserved seats—led by SC women's seats in Rajasthan (+0.80 candidates/GP with Samiti FE) and ST seats in Telangana (-9.8 to -13.3 pp unopposed in a 11,101-GP fixed-effects panel).
 
-The [candidate-data audit](docs/candidate-data-audit.md) verifies large Rajasthan
-and UP files with candidate sex and category. Comparable candidate histories
-spanning a policy transition remain necessary. The [SEPRI pilot](docs/fertility-selection.md)
-has too little support for this design; its unfiltered counts are exclusion
-diagnostics, not findings about repeal. Run the pilot with `make fertility-selection`,
-using local SEPRI inputs under `../reds/data` or `SEPRI_DATA_DIR`.
+## Structure
 
-The earlier Rajasthan analysis below describes candidate family composition
-and compares women's reservation statuses while the fertility rule was in force.
-**It does not estimate the effect of introducing or removing that rule.**
-
-## Earlier Rajasthan analysis: data and design
-
-The analysis uses the January–March and September–October 2020 general-election
-phases, with candidate identities and election events reconciled upstream in
-`local_elections_rajasthan`. Reservation comes from the primary GP roster.
-Comparisons give each election equal weight within district–samiti–caste
-strata; uncertainty is clustered by district–samiti. Candidate-weighted,
-women-only, reservation-history, and source-agreement comparisons are reported
-separately. Census 2001 covariates provide balance diagnostics on the linked
-subset. Neither those diagnostics nor fixed effects establish random assignment.
-
-## Earlier Rajasthan descriptive findings
-
-The analysis covers **67,689 candidate records in 11,300 GP election events** from the two 2020 phases. 67,597 records meet the common plausibility screen.
-
-Only 0.40% of those records report more than two children after the cutoff. This is a recorded family-size pattern; it is not an estimate of the law’s effect or a count of legally ineligible candidates.
-
-Within district–samiti–caste strata, women-reserved elections have a 1.78-year lower mean candidate age (difference -1.78; 95% CI -2.12 to -1.45) and 0.07 more recorded post-cutoff children per candidate (95% CI 0.05 to 0.09), giving each election equal weight. The estimates describe conditional composition differences. They do not establish changes in individual fertility or political entry.
-
-![Quota and non-quota candidate composition](figs/quota_comparisons.png)
-
-Dots compare women-reserved with non-women-reserved elections. Intervals are
-95% cluster-robust t intervals. The women-only comparison concerns selected
-entrants, rather than holding the population of potential candidates fixed.
-See the paper for sample sizes, balance checks, and sensitivity results.
+- `data_sources.json` — SHA-256 manifest pinning all 13 upstream Parquet inputs in sibling `../local_elections*` repositories.
+- `scripts/lib/config.R` — path resolution, SHA-256 verification, and shared formatting/plotting utilities.
+- `scripts/lib/analysis.R` — cross-state age/fertility composition and Rajasthan/Telangana repeal estimators.
+- `scripts/01_estimate.R` — runs all estimations and saves compact analytical CSVs to `output/`.
+- `scripts/02_figures.R` — renders `figs/missing_middle.pdf` and `figs/repeal_entry.pdf`.
+- `scripts/03_tables.R` — writes `tabs/age_composition.tex` and `tabs/repeal_estimates.tex`.
+- `scripts/99_run_all.R` — runs stages 01--03 sequentially.
+- `tests/testthat/` — verifies source hashes, age-share identities, base-R / manual first-difference regression parity, LaTeX formatting, and manuscript-artifact sync.
+- `ms/main.tex` — XeLaTeX research note compiled to `ms/main.pdf`.
 
 ## Reproduce
 
 ```sh
-make restore
 make check
 ```
 
-Use Python 3.13 or newer, `uv`, XeLaTeX, `latexmk`, and `actionlint`.
-`make check` rebuilds the analysis and paper, runs Black/isort/flake8,
-validates the workflows, and executes the tests. `make ci-docker` runs the
-same checks in the standard Python image, installing the required TeX tools.
-`uv.lock` pins Python dependencies.
-
-Inputs are pinned by commit and SHA-256 in `data_sources.json`. The resolver
-uses a verified sibling checkout if present; otherwise Pooch verifies or
-downloads the pinned artifact under `$INDIA_DATA_HOME`, defaulting to `~/data`.
-No API key is required. Public aggregate outputs contain no names, telephone
-numbers, or email addresses. Candidate and GP working files remain ignored.
-
-## Files and pipeline
-
-| Path | Contents |
-|---|---|
-| `src/quota_fertility/selection.py` | Paired SEPRI candidate histories, composition outcomes, and reservation consistency checks |
-| `docs/fertility-selection.md` | Fertility-rule pilot, legal timing, limitations, and next data requirements |
-| `src/quota_fertility/data.py` | Source validation, candidate screens, election aggregation, and checked covariate joins |
-| `src/quota_fertility/analysis.py` | Descriptions, within-stratum estimates, balance, bootstrap, and influence checks |
-| `src/quota_fertility/exhibits.py` | Shared figure style, tables, manuscript macros, and README results |
-| `src/quota_fertility/pipeline.py` | Complete analysis runner |
-| `data/derived/` | Generated candidate and election files; ignored by Git |
-| `tabs/` | Full-precision estimates, coverage, source hashes, and generated LaTeX fragments |
-| `figs/` | Regenerable PDF and PNG figures |
-| `ms/` | LaTeX source, bibliography, and compiled paper |
-| `tests/` | Data contracts, estimator checks against statsmodels, and output consistency |
-
-All numerical manuscript results come from `tabs/macros.tex` or generated
-tables. This README is rebuilt from `docs/README.md.in`; its Adjacent section
-is preserved automatically. Edit the template for prose changes.
-
-The initial exploratory scripts predated the data audit. The current analysis
-corrects election-period leakage, distinguishes age from legal eligibility,
-and uses consistent election-level reservation. [Methods](docs/design.md)
-describe the screens, weighting, and interpretation limits.
-
-<!-- adjacent:start -->
-
-## 🔗 Adjacent Repositories
-
-- [in-rolls/local_elections_entry](https://github.com/in-rolls/local_elections_entry) — Number of candidates for Sarpanch by state
-- [in-rolls/quota_representation](https://github.com/in-rolls/quota_representation) — The Effect of Gender Quotas in Local Bodies on Women's Representation in Rural India
-- [in-rolls/quota_spending](https://github.com/in-rolls/quota_spending) — Effects of Randomly Assigned Reservations for Women Leaders in Indian Local Government on Allocation and Development Outcomes
-- [in-rolls/quota_sanitation](https://github.com/in-rolls/quota_sanitation) — Replication and analysis of gender quotas, sanitation preferences and toilet provision in India
-- [in-rolls/quota_marriage](https://github.com/in-rolls/quota_marriage) — Gender quotas and marriage outcomes in Rajasthan and Uttar Pradesh
-
-_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
-
-<!-- adjacent:end -->
+`make check` verifies all upstream SHA-256 hashes, computes the estimates, renders the figures and tables, compiles `ms/main.pdf`, and runs the `testthat` suite.

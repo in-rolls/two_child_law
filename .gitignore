@@ -1,13 +1,7 @@
-output/*.csv
-output/*.csv.gz
-data/derived/
-data/raw/
-.venv/
-.pytest_cache/
-.cache/
-*.egg-info/
-build/
-dist/
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user
 ms/*.aux
 ms/*.bbl
 ms/*.blg
@@ -15,7 +9,5 @@ ms/*.fdb_latexmk
 ms/*.fls
 ms/*.log
 ms/*.out
+ms/*.synctex.gz
 ms/*.xdv
-__pycache__/
-*.pyc
-.DS_Store

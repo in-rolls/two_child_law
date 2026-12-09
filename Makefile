@@ -1,44 +1,23 @@
-PYTHON ?= uv run python
-PYTHON_VERSION ?= 3.13
-ACTIONLINT_IMAGE ?= rhysd/actionlint:1.7.12
+.PHONY: all estimate figures tables paper test check clean
 
-.PHONY: restore analysis fertility-selection manuscript paper format lint test check check-python ci-docker clean
+all: estimate figures tables paper
 
-restore:
-	uv sync --locked
+estimate:
+	Rscript --vanilla scripts/01_estimate.R
 
-analysis:
-	$(PYTHON) -m quota_fertility.pipeline
+figures: estimate
+	Rscript --vanilla scripts/02_figures.R
 
-fertility-selection:
-	$(PYTHON) -m quota_fertility.selection
+tables: estimate
+	Rscript --vanilla scripts/03_tables.R
 
-manuscript:
+paper: figures tables
 	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
-paper: analysis
-	$(MAKE) manuscript
+test: estimate figures tables
+	Rscript --vanilla -e "testthat::test_dir('tests/testthat', stop_on_failure = TRUE)"
 
-format:
-	$(PYTHON) -m black src tests
-	$(PYTHON) -m isort src tests
-
-lint:
-	$(PYTHON) -m black --check src tests
-	$(PYTHON) -m isort --check-only src tests
-	$(PYTHON) -m flake8 src tests
-
-test:
-	$(PYTHON) -m pytest
-
-check-python: paper lint test
-
-check: check-python
-	actionlint
-
-ci-docker:
-	docker run --rm -v "$(CURDIR):/work" -w /work -e UV_PROJECT_ENVIRONMENT=/tmp/venv -e PIP_ROOT_USER_ACTION=ignore python:$(PYTHON_VERSION)-slim sh -c 'apt-get update && apt-get install -y --no-install-recommends make git latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu-core && pip install uv && uv sync --locked && make check-python'
-	docker run --rm -v "$(CURDIR):/work:ro" -w /work $(ACTIONLINT_IMAGE)
+check: all test
 
 clean:
-	cd ms && latexmk -C main.tex
+	rm -rf output/* figs/* tabs/* ms/*.aux ms/*.bbl ms/*.blg ms/*.fdb_latexmk ms/*.fls ms/*.log ms/*.out

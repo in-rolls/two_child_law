@@ -1,0 +1,169 @@
+state,policy,sex,age_2yr,n,share_pct
+Bihar 2021,No rural ban,Female,21,885,2.6164853358561966
+Bihar 2021,No rural ban,Female,23,1010,2.9860454115421002
+Bihar 2021,No rural ban,Female,25,1530,4.523415326395459
+Bihar 2021,No rural ban,Female,27,1523,4.502719962157048
+Bihar 2021,No rural ban,Female,29,1523,4.502719962157048
+Bihar 2021,No rural ban,Female,31,2088,6.1731315042573325
+Bihar 2021,No rural ban,Female,33,2261,6.684602649006623
+Bihar 2021,No rural ban,Female,35,2565,7.58337275307474
+Bihar 2021,No rural ban,Female,37,2491,7.364593188268685
+Bihar 2021,No rural ban,Female,39,2188,6.468779564806055
+Bihar 2021,No rural ban,Female,41,2233,6.60182119205298
+Bihar 2021,No rural ban,Female,43,2189,6.471736045411542
+Bihar 2021,No rural ban,Female,45,2027,5.992786187322611
+Bihar 2021,No rural ban,Female,47,1621,4.792455061494796
+Bihar 2021,No rural ban,Female,49,1414,4.180463576158941
+Bihar 2021,No rural ban,Female,51,1306,3.8611636707663197
+Bihar 2021,No rural ban,Female,53,1079,3.190042573320719
+Bihar 2021,No rural ban,Female,55,828,2.447965941343425
+Bihar 2021,No rural ban,Female,57,744,2.1996215704824977
+Bihar 2021,No rural ban,Female,59,528,1.5610217596972564
+Bihar 2021,No rural ban,Female,61,458,1.3540681173131504
+Bihar 2021,No rural ban,Female,63,376,1.1116367076631977
+Bihar 2021,No rural ban,Female,65,344,1.0170293282876064
+Bihar 2021,No rural ban,Female,67,231,0.6829470198675497
+Bihar 2021,No rural ban,Female,69,150,0.4434720908230842
+Bihar 2021,No rural ban,Female,71,123,0.36364711447492903
+Bihar 2021,No rural ban,Female,73,86,0.2542573320719016
+Bihar 2021,No rural ban,Female,75,23,0.06799905392620624
+Bihar 2021,No rural ban,Male,21,411,1.2726428239665584
+Bihar 2021,No rural ban,Male,23,518,1.6039634618361975
+Bihar 2021,No rural ban,Male,25,869,2.6908190122309956
+Bihar 2021,No rural ban,Male,27,932,2.885895649481344
+Bihar 2021,No rural ban,Male,29,1016,3.1459978324818083
+Bihar 2021,No rural ban,Male,31,1413,4.375290292614956
+Bihar 2021,No rural ban,Male,33,1588,4.9171698405325905
+Bihar 2021,No rural ban,Male,35,1907,5.904938845022449
+Bihar 2021,No rural ban,Male,37,2013,6.23316302833256
+Bihar 2021,No rural ban,Male,39,1935,5.99163957268927
+Bihar 2021,No rural ban,Male,41,2104,6.514940393249729
+Bihar 2021,No rural ban,Male,43,2310,7.152810032512773
+Bihar 2021,No rural ban,Male,45,2192,6.787428394488311
+Bihar 2021,No rural ban,Male,47,2024,6.267224028487382
+Bihar 2021,No rural ban,Male,49,1747,5.409506115497755
+Bihar 2021,No rural ban,Male,51,1819,5.632450843783867
+Bihar 2021,No rural ban,Male,53,1506,4.663260566651185
+Bihar 2021,No rural ban,Male,55,1231,3.811735562780616
+Bihar 2021,No rural ban,Male,57,984,3.0469112865768695
+Bihar 2021,No rural ban,Male,59,791,2.4492955565877073
+Bihar 2021,No rural ban,Male,61,817,2.52980337513547
+Bihar 2021,No rural ban,Male,63,589,1.8238117355627805
+Bihar 2021,No rural ban,Male,65,515,1.5946740981576095
+Bihar 2021,No rural ban,Male,67,395,1.223099551014089
+Bihar 2021,No rural ban,Male,69,249,0.7710171853228054
+Bihar 2021,No rural ban,Male,71,219,0.6781235485369252
+Bihar 2021,No rural ban,Male,73,146,0.45208236569128346
+Bihar 2021,No rural ban,Male,75,55,0.17030500077411365
+Rajasthan 2020,Two-child ban,Female,21,2186,6.2989857076994005
+Rajasthan 2020,Two-child ban,Female,23,2580,7.434301521438451
+Rajasthan 2020,Two-child ban,Female,25,2957,8.520631627478101
+Rajasthan 2020,Two-child ban,Female,27,2656,7.653296449976948
+Rajasthan 2020,Two-child ban,Female,29,2512,7.238358690640848
+Rajasthan 2020,Two-child ban,Female,31,2062,5.941678192715537
+Rajasthan 2020,Two-child ban,Female,33,1753,5.05129091747349
+Rajasthan 2020,Two-child ban,Female,35,1893,5.454702627939143
+Rajasthan 2020,Two-child ban,Female,37,1561,4.498040571692024
+Rajasthan 2020,Two-child ban,Female,39,1311,3.777662517289073
+Rajasthan 2020,Two-child ban,Female,41,1004,2.89303826648225
+Rajasthan 2020,Two-child ban,Female,43,824,2.3743660673121254
+Rajasthan 2020,Two-child ban,Female,45,928,2.6740433379437527
+Rajasthan 2020,Two-child ban,Female,47,827,2.383010603964961
+Rajasthan 2020,Two-child ban,Female,49,926,2.668280313508529
+Rajasthan 2020,Two-child ban,Female,51,900,2.5933609958506225
+Rajasthan 2020,Two-child ban,Female,53,828,2.3858921161825726
+Rajasthan 2020,Two-child ban,Female,55,1002,2.8872752420470262
+Rajasthan 2020,Two-child ban,Female,57,978,2.818118948824343
+Rajasthan 2020,Two-child ban,Female,59,1112,3.2042415859843247
+Rajasthan 2020,Two-child ban,Female,61,768,2.2130013831258646
+Rajasthan 2020,Two-child ban,Female,63,700,2.017058552328262
+Rajasthan 2020,Two-child ban,Female,65,701,2.0199400645458736
+Rajasthan 2020,Two-child ban,Female,67,613,1.766366989396035
+Rajasthan 2020,Two-child ban,Female,69,478,1.3773628400184417
+Rajasthan 2020,Two-child ban,Female,71,264,0.7607192254495159
+Rajasthan 2020,Two-child ban,Female,73,250,0.7203780544029507
+Rajasthan 2020,Two-child ban,Female,75,130,0.37459658828953435
+Rajasthan 2020,Two-child ban,Male,21,1263,3.9469983436982408
+Rajasthan 2020,Two-child ban,Male,23,1762,5.506422075689866
+Rajasthan 2020,Two-child ban,Male,25,2146,6.706459576861777
+Rajasthan 2020,Two-child ban,Male,27,2095,6.547079596237382
+Rajasthan 2020,Two-child ban,Male,29,2124,6.637707428357136
+Rajasthan 2020,Two-child ban,Male,31,1817,5.678302446951467
+Rajasthan 2020,Two-child ban,Male,33,1741,5.440795024844526
+Rajasthan 2020,Two-child ban,Male,35,1810,5.656426763336354
+Rajasthan 2020,Two-child ban,Male,37,1599,4.997031157223663
+Rajasthan 2020,Two-child ban,Male,39,1522,4.756398637457421
+Rajasthan 2020,Two-child ban,Male,41,1240,3.875121097534298
+Rajasthan 2020,Two-child ban,Male,43,1063,3.32197881183787
+Rajasthan 2020,Two-child ban,Male,45,1176,3.675114847338979
+Rajasthan 2020,Two-child ban,Male,47,1029,3.215725491421607
+Rajasthan 2020,Two-child ban,Male,49,854,2.6688334010437824
+Rajasthan 2020,Two-child ban,Male,51,839,2.621956936154255
+Rajasthan 2020,Two-child ban,Male,53,816,2.550079689990312
+Rajasthan 2020,Two-child ban,Male,55,860,2.6875839869995937
+Rajasthan 2020,Two-child ban,Male,57,880,2.750085940185631
+Rajasthan 2020,Two-child ban,Male,59,993,3.1032219756867403
+Rajasthan 2020,Two-child ban,Male,61,874,2.7313353542298198
+Rajasthan 2020,Two-child ban,Male,63,873,2.728210256570518
+Rajasthan 2020,Two-child ban,Male,65,836,2.612581643176349
+Rajasthan 2020,Two-child ban,Male,67,626,1.95631113472296
+Rajasthan 2020,Two-child ban,Male,69,524,1.637551173474171
+Rajasthan 2020,Two-child ban,Male,71,294,0.9187787118347448
+Rajasthan 2020,Two-child ban,Male,73,226,0.7062720710022188
+Rajasthan 2020,Two-child ban,Male,75,117,0.3656364261383168
+Uttar Pradesh 2021,No ban,Female,21,3339,1.9098006692023908
+Uttar Pradesh 2021,No ban,Female,23,5567,3.184145051048131
+Uttar Pradesh 2021,No ban,Female,25,8974,5.132839534418165
+Uttar Pradesh 2021,No ban,Female,27,8966,5.128263791574914
+Uttar Pradesh 2021,No ban,Female,29,10544,6.030829067406412
+Uttar Pradesh 2021,No ban,Female,31,13180,7.538536334258015
+Uttar Pradesh 2021,No ban,Female,33,12658,7.239969113735808
+Uttar Pradesh 2021,No ban,Female,35,13725,7.850258815454572
+Uttar Pradesh 2021,No ban,Female,37,10138,5.7986101181113625
+Uttar Pradesh 2021,No ban,Female,39,10337,5.912431721337261
+Uttar Pradesh 2021,No ban,Female,41,10351,5.9204392713129526
+Uttar Pradesh 2021,No ban,Female,43,8692,4.971544599193526
+Uttar Pradesh 2021,No ban,Female,45,9673,5.532645065347327
+Uttar Pradesh 2021,No ban,Female,47,7508,4.294334658392199
+Uttar Pradesh 2021,No ban,Female,49,6775,3.875082220379215
+Uttar Pradesh 2021,No ban,Female,51,6626,3.789859009923642
+Uttar Pradesh 2021,No ban,Female,53,5447,3.115508908399348
+Uttar Pradesh 2021,No ban,Female,55,5471,3.1292361369291046
+Uttar Pradesh 2021,No ban,Female,57,4014,2.295878971601796
+Uttar Pradesh 2021,No ban,Female,59,3178,1.81771384448194
+Uttar Pradesh 2021,No ban,Female,61,2689,1.5380215631881489
+Uttar Pradesh 2021,No ban,Female,63,1899,1.0861669574169932
+Uttar Pradesh 2021,No ban,Female,65,1914,1.094746475248091
+Uttar Pradesh 2021,No ban,Female,67,1205,0.689221265764864
+Uttar Pradesh 2021,No ban,Female,69,857,0.4901764520833929
+Uttar Pradesh 2021,No ban,Female,71,583,0.33345725970200474
+Uttar Pradesh 2021,No ban,Female,73,366,0.20934023507878857
+Uttar Pradesh 2021,No ban,Female,75,159,0.09094288900963766
+Uttar Pradesh 2021,No ban,Male,21,2045,1.0400508582326764
+Uttar Pradesh 2021,No ban,Male,23,4565,2.3216783216783217
+Uttar Pradesh 2021,No ban,Male,25,7394,3.7604577240940875
+Uttar Pradesh 2021,No ban,Male,27,6267,3.1872854418308965
+Uttar Pradesh 2021,No ban,Male,29,11532,5.86497139224412
+Uttar Pradesh 2021,No ban,Male,31,11590,5.89446916719644
+Uttar Pradesh 2021,No ban,Male,33,14930,7.593134138588684
+Uttar Pradesh 2021,No ban,Male,35,13968,7.103877940241577
+Uttar Pradesh 2021,No ban,Male,37,12065,6.136045772409409
+Uttar Pradesh 2021,No ban,Male,39,11176,5.683916083916084
+Uttar Pradesh 2021,No ban,Male,41,12267,6.238779402415766
+Uttar Pradesh 2021,No ban,Male,43,10636,5.409281627463446
+Uttar Pradesh 2021,No ban,Male,45,12215,6.212333121424031
+Uttar Pradesh 2021,No ban,Male,47,9984,5.0776859504132235
+Uttar Pradesh 2021,No ban,Male,49,9251,4.704895104895105
+Uttar Pradesh 2021,No ban,Male,51,8228,4.184615384615385
+Uttar Pradesh 2021,No ban,Male,53,7139,3.6307692307692307
+Uttar Pradesh 2021,No ban,Male,55,6822,3.469548633184997
+Uttar Pradesh 2021,No ban,Male,57,5394,2.7432930705657976
+Uttar Pradesh 2021,No ban,Male,59,4557,2.3176096630642085
+Uttar Pradesh 2021,No ban,Male,61,3963,2.0155117609663065
+Uttar Pradesh 2021,No ban,Male,63,3111,1.582199618563255
+Uttar Pradesh 2021,No ban,Male,65,2761,1.4041958041958043
+Uttar Pradesh 2021,No ban,Male,67,1767,0.8986649713922441
+Uttar Pradesh 2021,No ban,Male,69,1298,0.6601398601398601
+Uttar Pradesh 2021,No ban,Male,71,957,0.48671328671328673
+Uttar Pradesh 2021,No ban,Male,73,519,0.26395422759059123
+Uttar Pradesh 2021,No ban,Male,75,224,0.11392244119516846
