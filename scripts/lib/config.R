@@ -80,16 +80,15 @@ fmt_stars <- function(p) {
   ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", "")))
 }
 
-theme_note <- function(base_size = 10) {
-  theme_minimal(base_size = base_size) +
-    theme(
-      panel.grid.minor = element_blank(),
-      panel.grid.major.x = element_blank(),
-      strip.text = element_text(face = "bold", size = base_size),
-      plot.title = element_text(face = "bold", size = base_size + 1),
-      plot.subtitle = element_text(color = "#444444", size = base_size - 1),
+theme_paper <- function(base_size = 11) {
+  ggplot2::theme_minimal(base_size = base_size, base_family = "sans") +
+    ggplot2::theme(
+      panel.grid.minor = ggplot2::element_blank(),
+      panel.grid.major.y = ggplot2::element_blank(),
+      strip.text = ggplot2::element_text(face = "bold"),
+      plot.caption = ggplot2::element_text(hjust = 0),
+      plot.title.position = "plot",
       legend.position = "bottom",
-      legend.title = element_blank(),
-      axis.title = element_text(size = base_size - 0.5)
+      legend.title = ggplot2::element_blank()
     )
 }

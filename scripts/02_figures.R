@@ -43,7 +43,7 @@ build_missing_middle_figure <- function(age_dens, raj_kids) {
       x = "Candidate age (years, 2-year bins)",
       y = "Share of candidates (%)"
     ) +
-    theme_note(base_size = 9.5)
+    theme_paper(base_size = 9.5)
 
   d_kids <- raj_kids |>
     pivot_longer(
@@ -73,7 +73,7 @@ build_missing_middle_figure <- function(age_dens, raj_kids) {
       x = "Candidate age (years, 2-year bins)",
       y = "Candidates with >2 children (%)"
     ) +
-    theme_note(base_size = 9.5)
+    theme_paper(base_size = 9.5)
 
   p_age / p_kids + plot_layout(heights = c(1.05, 1))
 }
@@ -113,7 +113,7 @@ build_repeal_figure <- function(repeal_est) {
       x = "Differential change in candidates per GP",
       y = NULL
     ) +
-    theme_note(base_size = 9.5) +
+    theme_paper(base_size = 9.5) +
     theme(legend.position = "bottom", legend.direction = "vertical")
 
   ts_order <- c("ST (Woman)", "ST", "SC", "SC (Woman)", "General (Woman)", "BC", "BC (Woman)")
@@ -137,7 +137,7 @@ build_repeal_figure <- function(repeal_est) {
       x = "Differential change in unopposed races (pp)",
       y = NULL
     ) +
-    theme_note(base_size = 9.5) +
+    theme_paper(base_size = 9.5) +
     theme(plot.margin = margin(5.5, 10, 5.5, 5.5))
 
   p_raj + p_ts + plot_layout(widths = c(1.05, 1))
