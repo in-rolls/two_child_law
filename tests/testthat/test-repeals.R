@@ -48,3 +48,19 @@ test_that("Telangana GP-FE panel matches manual first-difference OLS exactly", {
     expect_equal(saved_unopp$estimate[i], unname(fd_unopp[saved_unopp$term[i]]), tolerance = 1e-10)
   }
 })
+
+test_that("Rajasthan distinguishes districts and reports changes relative to General", {
+  raj <- load_rajasthan_repeal_panel(root)
+  expect_equal(n_distinct(raj$samiti), 599L)
+  expect_equal(sum(rowSums(table(raj$samiti, raj$post) > 0) == 2), 206L)
+
+  # Estimate each category's change directly so the covariance enters its interval.
+  fit <- feols(candidates ~ reserved + reserved:post + log_electors + log_electors_sq | samiti,
+               data = raj, vcov = ~samiti, notes = FALSE)
+  sc <- "reservedSC (Woman):post"
+  gen <- "reservedGeneral:post"
+  saved <- est |> filter(model == "Samiti FE + Poly log(electors)", term == "post:reservedSC (Woman)")
+  expect_equal(saved$estimate, unname(coef(fit)[sc] - coef(fit)[gen]), tolerance = 1e-8)
+  expect_equal(round(as.numeric(confint(fit)[sc, ]), 2), c(0.44, 0.98))
+  expect_equal(round(saved$estimate, 2), 0.79)
+})

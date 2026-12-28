@@ -1,4 +1,4 @@
-# Verify candidate and winner age composition and Rajasthan 1995 cutoff compliance.
+# Verify candidate and winner age composition and Rajasthan reported children.
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -30,7 +30,7 @@ test_that("Rajasthan 2020 exhibits the missing 41-50 middle for candidates and w
   }
 })
 
-test_that("Rajasthan 2020 enforces near-universal post-1995 compliance with pre-1995 grandfathering", {
+test_that("Rajasthan 2020 records few families with more than two post-cutoff children", {
   expect_true(all(raj_kids$pct_gt2_post < 2.0))
   young_gt2 <- raj_kids |> filter(sex == "Female", age_2yr <= 35) |> pull(pct_gt2_total) |> mean()
   old_gt2 <- raj_kids |> filter(sex == "Female", age_2yr >= 61) |> pull(pct_gt2_total) |> mean()
