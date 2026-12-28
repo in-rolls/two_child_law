@@ -70,7 +70,7 @@ write_age_composition_table <- function(age_comp, raj_caste, path) {
     "\\end{tabular}",
     "\\begin{minipage}{0.96\\linewidth}",
     "\\vspace{0.3em}\\footnotesize",
-    "\\textit{Notes:} Rajasthan enforced a two-child candidacy ban for children born after November 27, 1995; Uttar Pradesh and rural Bihar had no two-child ban. Row shares (ages 21--99) sum to 100\\%.",
+    "\\textit{Notes:} Rajasthan had a two-child rule with exceptions (Section 19). Uttar Pradesh and rural Bihar had no two-child ban. Row shares (ages 21--99) sum to 100\\%.",
     "\\end{minipage}",
     "\\end{table}"
   )
@@ -137,7 +137,7 @@ write_repeal_table <- function(repeal_est, path) {
     "\\setlength{\\tabcolsep}{4pt}",
     "\\begin{tabular}{lccccc}",
     "\\toprule",
-    " & \\multicolumn{3}{c}{Rajasthan (2020 $\\rightarrow$ Nov 2026)} & \\multicolumn{2}{c}{Telangana (2019 $\\rightarrow$ Dec 2025)} \\\\",
+    " & \\multicolumn{3}{c}{Rajasthan (2020 $\\rightarrow$ 2026)} & \\multicolumn{2}{c}{Telangana (2019 $\\rightarrow$ Dec 2025)} \\\\",
     "\\cmidrule(lr){2-4} \\cmidrule(lr){5-6}",
     " & Candidates & Candidates & Candidates & Candidates & Unopposed (pp) \\\\",
     " & (1) & (2) & (3) & (4) & (5) \\\\",
@@ -152,7 +152,7 @@ write_repeal_table <- function(repeal_est, path) {
     "\\end{tabular}",
     "\\begin{minipage}{0.96\\linewidth}",
     "\\vspace{0.3em}\\footnotesize",
-    "\\textit{Notes:} Reference category is General open seats; main seat-category effects are included in every model. Rajasthan standard errors are clustered by Panchayat Samiti; Telangana uses the balanced 11,101-GP panel with GP fixed effects and mandal-clustered standard errors. $^{***}\\,p<0.001$; $^{**}\\,p<0.01$; $^{*}\\,p<0.05$.",
+    "\\textit{Notes:} Interactions measure changes relative to General open seats. All models include seat-category effects. Rajasthan groups observations by district and Panchayat Samiti name for fixed effects and clustering. Telangana clusters by mandal. Unopposed means one recorded candidate. Tests are pointwise. $^{***}\\,p<0.001$; $^{**}\\,p<0.01$; $^{*}\\,p<0.05$.",
     "\\end{minipage}",
     "\\end{table}"
   )

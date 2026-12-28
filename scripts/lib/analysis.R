@@ -143,7 +143,7 @@ compute_rajasthan_children_profile <- function(root = repo_root()) {
     ) |>
     relocate(n, mean_age, .after = caste)
 
-  list(by_age_2yr = by_age_2yr, by_caste = by_caste, overall_post_violation_pct = 100 * mean(raw$gt2_post))
+  list(by_age_2yr = by_age_2yr, by_caste = by_caste, overall_gt2_post_pct = 100 * mean(raw$gt2_post))
 }
 
 load_rajasthan_repeal_panel <- function(root = repo_root()) {
@@ -152,7 +152,7 @@ load_rajasthan_repeal_panel <- function(root = repo_root()) {
     transmute(
       year = 2020L,
       post = 0L,
-      samiti = normalize_name(panchayat_samiti, strip_samiti = TRUE),
+      samiti = paste(normalize_name(district), normalize_name(panchayat_samiti, strip_samiti = TRUE), sep = "::"),
       gp = normalize_name(gram_panchayat),
       reserved = str_squish(reserved_raw),
       candidates = suppressWarnings(as.numeric(contesting_candidates)),
@@ -164,7 +164,7 @@ load_rajasthan_repeal_panel <- function(root = repo_root()) {
     transmute(
       year = 2026L,
       post = 1L,
-      samiti = normalize_name(samiti_raw, strip_samiti = TRUE),
+      samiti = paste(normalize_name(district_raw), normalize_name(samiti_raw, strip_samiti = TRUE), sep = "::"),
       gp = normalize_name(gp_raw),
       reserved = str_squish(reserved_raw),
       candidates = as.numeric(candidate_count),

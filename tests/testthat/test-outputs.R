@@ -40,3 +40,10 @@ test_that("manuscript prose stays concise (under 600 words of body text)", {
   n_words <- length(str_split(clean, " ")[[1]])
   expect_lt(n_words, 600L)
 })
+
+test_that("the note distinguishes adjusted and relative changes", {
+  expect_true(str_detect(tex_main, fixed("506,865")))
+  expect_true(str_detect(tex_main, fixed("+0.71")))
+  expect_true(str_detect(tex_main, fixed("+0.79")))
+  expect_false(str_detect(tex_main, fixed("two direct effects")))
+})

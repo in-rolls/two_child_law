@@ -47,7 +47,7 @@ main <- function() {
   write_csv(placebo, file.path(out_dir, "placebo_entry.csv"))
 
   summary_meta <- list(
-    raj_2020_post_cutoff_violation_pct = round(raj_prof$overall_post_violation_pct, 3),
+    raj_2020_gt2_post_cutoff_pct = round(raj_prof$overall_gt2_post_pct, 3),
     raj_repeal_n = nrow(raj_panel),
     ts_repeal_gps = dplyr::n_distinct(ts_panel$gp_id)
   )

@@ -39,7 +39,7 @@ build_missing_middle_figure <- function(age_dens, raj_kids) {
     scale_x_continuous(breaks = seq(25, 75, by = 10)) +
     labs(
       title = "A. Candidate age distribution (GP heads, ages 21-75)",
-      subtitle = "Shaded band: ages 41-50, where Rajasthan's 1995 cutoff cuts candidacy in half",
+      subtitle = "Shaded band: ages 41-50, a smaller share of candidates in Rajasthan",
       x = "Candidate age (years, 2-year bins)",
       y = "Share of candidates (%)"
     ) +
@@ -54,8 +54,8 @@ build_missing_middle_figure <- function(age_dens, raj_kids) {
     mutate(
       measure = recode(
         measure,
-        pct_gt2_total = "Total children > 2 (grandfathered pre-1995)",
-        pct_gt2_post  = "Children born after Nov 27, 1995 > 2 (barred)"
+        pct_gt2_total = "Total children > 2",
+        pct_gt2_post  = "Children born after Nov 27, 1995 > 2"
       )
     )
 
@@ -68,8 +68,8 @@ build_missing_middle_figure <- function(age_dens, raj_kids) {
     scale_x_continuous(breaks = seq(25, 75, by = 10)) +
     scale_y_continuous(limits = c(0, 85), breaks = seq(0, 80, by = 20)) +
     labs(
-      title = "B. Mechanism in Rajasthan 2020: strict post-1995 compliance, pre-1995 grandfathering",
-      subtitle = "Cohorts old enough to have 3+ children before Nov 1995 re-enter the candidate pool after age 50",
+      title = "B. Reported children among Rajasthan candidates in 2020",
+      subtitle = "Counts by birth period alone cannot establish legal eligibility",
       x = "Candidate age (years, 2-year bins)",
       y = "Candidates with >2 children (%)"
     ) +
@@ -108,8 +108,8 @@ build_repeal_figure <- function(repeal_est) {
     geom_point(position = position_dodge(width = 0.45), size = 2.1) +
     scale_color_manual(values = c("#0072B2", "#D55E00")) +
     labs(
-      title = "A. Rajasthan repeal (2020 -> Nov 2026)",
-      subtitle = "Extra candidates/GP vs. General open (95% CI, Samiti-clustered)",
+      title = "A. Rajasthan repeal (2020 -> 2026)",
+      subtitle = "Vs. General open (95% CI, district-Samiti clusters)",
       x = "Differential change in candidates per GP",
       y = NULL
     ) +
@@ -133,7 +133,7 @@ build_repeal_figure <- function(repeal_est) {
     geom_point(color = "#009E73", size = 2.2) +
     labs(
       title = "B. Telangana repeal (2019 -> Dec 2025)",
-      subtitle = "Unopposed share vs. General open (11,101-GP FE)",
+      subtitle = "Vs. General open (95% CI, mandal clusters)",
       x = "Differential change in unopposed races (pp)",
       y = NULL
     ) +
