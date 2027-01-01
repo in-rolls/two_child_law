@@ -98,11 +98,11 @@ describe the screens, weighting, and interpretation limits.
 
 ## 🔗 Adjacent Repositories
 
-- [in-rolls/local_elections_entry](https://github.com/in-rolls/local_elections_entry) — Number of candidates for Sarpanch by state
+- [in-rolls/quota_assignment](https://github.com/in-rolls/quota_assignment) — Geographic variation in women's and caste reservation assignment across Indian local governments
+- [in-rolls/quota_elite_quality](https://github.com/in-rolls/quota_elite_quality) — Effect of Gender Quotas on Some Qualities of Elites
 - [in-rolls/quota_representation](https://github.com/in-rolls/quota_representation) — The Effect of Gender Quotas in Local Bodies on Women's Representation in Rural India
-- [in-rolls/quota_spending](https://github.com/in-rolls/quota_spending) — Effects of Randomly Assigned Reservations for Women Leaders in Indian Local Government on Allocation and Development Outcomes
-- [in-rolls/quota_sanitation](https://github.com/in-rolls/quota_sanitation) — Replication and analysis of gender quotas, sanitation preferences and toilet provision in India
-- [in-rolls/quota_marriage](https://github.com/in-rolls/quota_marriage) — Gender quotas and marriage outcomes in Rajasthan and Uttar Pradesh
+- [in-rolls/wasted_votes](https://github.com/in-rolls/wasted_votes) — Wasted Votes in India’s 2024 Lok Sabha Election
+- [in-rolls/candidate_namesakes](https://github.com/in-rolls/candidate_namesakes) — Candidates who share a name with a rival in the same Indian local-election contest
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
