@@ -53,7 +53,7 @@ make restore
 make check
 ```
 
-Use Python 3.13 or newer, `uv`, XeLaTeX, `latexmk`, and `actionlint`.
+Use Python 3.14 or newer, `uv`, XeLaTeX, `latexmk`, and `actionlint`.
 `make check` rebuilds the analysis and paper, runs Black/isort/flake8,
 validates the workflows, and executes the tests. `make ci-docker` runs the
 same checks in the standard Python image, installing the required TeX tools.
