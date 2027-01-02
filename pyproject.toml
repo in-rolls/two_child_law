@@ -2,7 +2,7 @@
 name = "quota-fertility"
 version = "0.1.0"
 description = "Fertility restrictions, women's political entry, and candidate composition in India"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 authors = [{name = "Gaurav Sood"}]
 readme = "README.md"
 keywords = ["political representation", "Rajasthan", "gender quotas", "fertility"]
